@@ -1,3 +1,9 @@
-# L2---snake---robot
-Our project is an L2 Snake-Like Modular Robot inspired by the movement of a corn snake.
-See our Project Index for the project overview, research question, resources, and technical sections.
+# ScaleCrawler-4
+
+Team L2 · MEC482 Introduction to Mechatronics · Abu Dhabi University
+
+ScaleCrawler-4 is a four-joint, corn-snake-inspired robot that uses lateral undulation. The [project site](https://raghadmohammeddd-lab.github.io/L2---snake---robot/) presents the prototype, build files, and validation status.
+
+- [Project overview](Index.md)
+- [Arduino sketch](firmware/ScaleCrawler4/ScaleCrawler4.ino)
+- [Design-selection report](assets/design-selection.pdf)

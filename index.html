@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ScaleCrawler-4, Team L2's corn-snake-inspired modular robot for MEC482 at Abu Dhabi University.">
+<title>ScaleCrawler-4 | Team L2</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="gait.js"></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="wordmark" href="#">ScaleCrawler<span>–4</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#demo">Demo</a><a href="#design">Design</a><a href="#control">Control</a><a href="#files">Files</a><a href="#team">Team</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">MEC482 · Abu Dhabi University</p>
+      <h1>ScaleCrawler<span>–4</span></h1>
+      <p class="intro">A corn-snake-inspired robot that sends a travelling bend through four servo joints to move across level ground.</p>
+      <a class="button" href="#demo">Watch the prototype videos</a>
+    </div>
+    <div class="model">
+      <canvas id="body" width="580" height="300" aria-label="Animated top-view diagram of four joints bending in sequence">Four servo joints bend in sequence from head to tail.</canvas>
+      <div class="model-caption"><span>Top view · gait illustration</span><button id="pause" type="button">Pause</button></div>
+    </div>
+  </section>
+  <section id="demo">
+    <h2>Prototype videos</h2>
+    <div class="grid">
+      <article class="card"><h3>Project video 1</h3><video controls playsinline preload="metadata" src="assets/project-video-1.mp4"></video><a href="assets/project-video-1.mp4" download>Download video 1</a></article>
+      <article class="card"><h3>Project video 2</h3><video controls playsinline preload="metadata" src="assets/project-video-2.mp4"></video><a href="assets/project-video-2.mp4" download>Download video 2</a></article>
+    </div>
+  </section>
+  <section id="design">
+    <h2>Bio-inspired design</h2>
+    <div class="grid">
+      <article class="card"><h3>From corn snake to robot</h3><p>A corn snake coordinates lateral bending with directional friction at the ground. ScaleCrawler-4 transfers these principles to a chain of servo-driven revolute joints with replaceable pads. The design hypothesis is that the pads resist sideways slip more than forward motion.</p><p>On dry, level ground, the friction comparison uses μ = pull force ÷ normal load. The proposed traction target in the team report is μ<sub>side</sub>/μ<sub>forward</sub> &gt; 1.5.</p></article>
+      <article class="card"><h3>Mechanical assembly</h3><p>A head, three intermediate body links and a tail make up the CAD assembly. Four MG996R servo bays and supported pivots connect the links. The two editable STEP files capture the straight pose and a design-stage wave pose.</p><p class="links"><a href="assets/ScaleCrawler4_Assembly_straight.step" download>Straight assembly · STEP</a><a href="assets/ScaleCrawler4_Assembly_wave.step" download>Wave assembly · STEP</a></p></article>
+    </div>
+  </section>
+  <section id="control">
+    <h2>Motion and sensing</h2>
+    <div class="grid">
+      <article class="card"><h3>Arduino control</h3><p>The supplied sketch drives the four servos directly on D6, D9, D10 and D11. The ultrasonic module uses D7 for trigger and D8 for echo. The MPU6050 uses I²C and streams acceleration, angular rate and temperature to Serial at 9600 baud.</p><p>A valid echo closer than 20 cm commands all servos to 130°. The gait runs before each distance check. The MPU6050 provides telemetry, and heading control remains a validation requirement.</p><a href="firmware/ScaleCrawler4/ScaleCrawler4.ino" download>Download the Arduino sketch</a></article>
+      <article class="card"><h3>Commanded joint phase</h3><p class="equation">θᵢ(t) = 130° + 25° sin(2π · 0.6t − 0.9i)</p><p>Joint index i runs from 0 to 3. Adjacent joints lag by 0.90 rad (51.6°), producing a nominal 1.67 s gait period.</p><canvas id="chart" width="600" height="270" role="img" aria-label="Calculated servo commands versus time for four joints over one gait cycle">Four calculated sinusoidal servo commands, each phase-shifted by 0.9 radians.</canvas><p id="legend" class="legend"></p></article>
+    </div>
+  </section>
+  <section id="validation">
+    <h2>Validation status</h2>
+    <div class="card"><p>The supplied materials document design selection, CAD, firmware and prototype footage. Quantitative trial data were unavailable for this page.</p><p>The assignment calls for two configurations with at least ten trials each, measuring distance, speed, heading error and current draw. Commanded left and right turns and the directional friction ratio are also part of the validation plan.</p></div>
+  </section>
+  <section id="files">
+    <h2>Project documents</h2>
+    <div class="grid">
+      <article class="card"><h3>Design selection and course materials</h3><p class="links"><a href="assets/design-selection.pdf">Design-selection report · PDF</a><a href="assets/mec482-project-brief.docx" download>MEC482 project brief · DOCX</a><a href="assets/project-context.md" download>Development history · Markdown</a></p><p>The report and development history record earlier design decisions and planned tests.</p></article>
+      <article class="card"><h3>Research</h3><p class="links"><a href="https://doi.org/10.1073/pnas.0812533106">Hu et al. · The mechanics of slithering locomotion</a><a href="https://www.cs.cmu.edu/~mtesch/publications/CMU-RI-TR-11-29.pdf">Johnson et al. · A novel architecture for modular snake robots</a><a href="https://doi.org/10.1098/rsos.191192">Fu &amp; Li · Body compliance and stability</a></p></article>
+    </div>
+  </section>
+  <section id="team">
+    <h2>Team L2</h2>
+    <ul class="team"><li>Abdulrahman Abdullahi</li><li>Ahmad Eyad</li><li>Raghad Abdulla</li><li>Mohammed Nabil</li></ul>
+  </section>
+</main>
+<footer class="wrap"><p>MEC482 Introduction to Mechatronics · Abu Dhabi University</p><a href="https://github.com/raghadmohammeddd-lab/L2---snake---robot">GitHub repository</a></footer>
+</body>
+</html>
