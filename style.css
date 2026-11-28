@@ -39,3 +39,9 @@ footer { border-bottom:0; border-top:1px solid var(--line); }
 footer p { margin:0; }
 @media (max-width:740px) { .hero,.grid { grid-template-columns:1fr; } .hero { padding:42px 0; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+.concepts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.circuit { margin:0; }
+.circuit img { display:block; width:100%; height:auto; border-radius:8px; }
+.circuit figcaption { margin-top:16px; }
+@media (max-width:740px) { .concepts { grid-template-columns:1fr; } }

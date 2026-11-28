@@ -12,7 +12,7 @@
 <header class="wrap top">
   <a class="wordmark" href="#">ScaleCrawler<span>–4</span></a>
   <nav aria-label="Main navigation">
-    <a href="#demo">Demo</a><a href="#design">Design</a><a href="#control">Control</a><a href="#files">Files</a><a href="#team">Team</a>
+    <a href="#demo">Demo</a><a href="#design">Design</a><a href="#concepts">Concepts</a><a href="#control">Control</a><a href="#circuit">Circuit</a><a href="#files">Files</a><a href="#team">Team</a>
   </nav>
 </header>
 <main class="wrap">
@@ -39,7 +39,7 @@
     <h2>Bio-inspired design</h2>
     <div class="grid">
       <article class="card"><h3>From corn snake to robot</h3><p>A corn snake coordinates lateral bending with directional friction at the ground. ScaleCrawler-4 transfers these principles to a chain of servo-driven revolute joints with replaceable pads. The design hypothesis is that the pads resist sideways slip more than forward motion.</p><p>On dry, level ground, the friction comparison uses μ = pull force ÷ normal load. The proposed traction target in the team report is μ<sub>side</sub>/μ<sub>forward</sub> &gt; 1.5.</p></article>
-      <article class="card"><h3>Mechanical assembly</h3><p>A head, three intermediate body links and a tail make up the CAD assembly. Four MG996R servo bays and supported pivots connect the links. The two editable STEP files capture the straight pose and a design-stage wave pose.</p><p class="links"><a href="assets/ScaleCrawler4_Assembly_straight.step" download>Straight assembly · STEP</a><a href="assets/ScaleCrawler4_Assembly_wave.step" download>Wave assembly · STEP</a></p></article>
+      <article class="card"><h3>Mechanical assembly</h3><p>A head, three intermediate body links and a tail make up the CAD assembly. Four MG996R servo bays and supported pivots connect the links. The two editable STEP files capture the straight pose and a design-stage wave pose.</p><p class="links"><a href="assets/scalecrawler4-assembly-drawings.pdf">Assembly drawings · PDF</a><a href="assets/ScaleCrawler4_Assembly_straight.step" download>Straight assembly · STEP</a><a href="assets/ScaleCrawler4_Assembly_wave.step" download>Wave assembly · STEP</a></p></article>
     </div>
   </section>
   <section id="control">
@@ -48,6 +48,36 @@
       <article class="card"><h3>Arduino control</h3><p>The supplied sketch drives the four servos directly on D6, D9, D10 and D11. The ultrasonic module uses D7 for trigger and D8 for echo. The MPU6050 uses I²C and streams acceleration, angular rate and temperature to Serial at 9600 baud.</p><p>A valid echo closer than 20 cm commands all servos to 130°. The gait runs before each distance check. The MPU6050 provides telemetry, and heading control remains a validation requirement.</p><a href="firmware/ScaleCrawler4/ScaleCrawler4.ino" download>Download the Arduino sketch</a></article>
       <article class="card"><h3>Commanded joint phase</h3><p class="equation">θᵢ(t) = 130° + 25° sin(2π · 0.6t − 0.9i)</p><p>Joint index i runs from 0 to 3. Adjacent joints lag by 0.90 rad (51.6°), producing a nominal 1.67 s gait period.</p><canvas id="chart" width="600" height="270" role="img" aria-label="Calculated servo commands versus time for four joints over one gait cycle">Four calculated sinusoidal servo commands, each phase-shifted by 0.9 radians.</canvas><p id="legend" class="legend"></p></article>
     </div>
+  </section>
+  <section id="concepts">
+    <h2>Concepts evaluated</h2>
+    <div class="grid concepts">
+      <article class="card">
+        <h3>ScaleCrawler-4</h3>
+        <p>The selected concept uses four yaw joints and replaceable friction pads for lateral undulation.</p>
+        <a href="assets/scalecrawler4-concept.pdf">Concept sheet · PDF</a>
+      </article>
+      <article class="card">
+        <h3>WheelCord-4</h3>
+        <p>This alternative uses passive wheels to provide directional ground contact.</p>
+        <p class="links"><a href="assets/wheelcord4-concept.pdf">Concept sheet · PDF</a><a href="assets/WheelCord4_Assembly_straight.step" download>Straight assembly · STEP</a><a href="assets/WheelCord4_Assembly_wave.step" download>Wave assembly · STEP</a></p>
+      </article>
+      <article class="card">
+        <h3>Sidewinder-6</h3>
+        <p>This alternative combines pitch and yaw joints to lift and place body segments during sidewinding.</p>
+        <p class="links"><a href="assets/sidewinder6-concept.pdf">Concept sheet · PDF</a><a href="assets/Sidewinder6_Assembly_straight.step" download>Straight assembly · STEP</a><a href="assets/Sidewinder6_Assembly_sidewind.step" download>Sidewind assembly · STEP</a></p>
+      </article>
+    </div>
+  </section>
+  <section id="circuit">
+    <h2>Tinkercad circuit</h2>
+    <figure class="card circuit">
+      <a href="assets/tinkercad-circuit.png"><img src="assets/tinkercad-circuit.png" width="1600" height="723" loading="lazy" alt="Tinkercad circuit showing an Arduino Uno, breadboard, ultrasonic sensor, micro:bit and four servos."></a>
+      <figcaption>
+        <p>Simulation reference for the four-servo circuit and ultrasonic sensing. The Arduino sketch above reads an MPU6050 over I²C.</p>
+        <a class="button" href="https://www.tinkercad.com/things/fv34ULbcjEJ-mec482-project?sharecode=EXMcbAMrdk9qgwp_8ZI0DR5F4sukYhv8uRN6RVsryl8">Open the Tinkercad project</a>
+      </figcaption>
+    </figure>
   </section>
   <section id="validation">
     <h2>Validation status</h2>
